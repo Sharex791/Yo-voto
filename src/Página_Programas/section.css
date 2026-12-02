@@ -207,13 +207,25 @@
 .programas__partido:hover,
 .programas__partido:focus-visible {
   transform: translateY(-3px);
-}@media (min-width: 700px) {
+}
 
+@media (min-width: 700px) {
   .programas__rejilla {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-  }}
+  }
+}
 
 @media (max-width: 359px) {
   .programas__rejilla {
     grid-template-columns: minmax(0, 1fr);
-  }}
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .programas__tarjeta,
+  .programas__slot,
+  .programas__modal,
+  .programas__partido {
+    transition: none;
+  }
+}

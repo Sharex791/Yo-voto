@@ -494,7 +494,8 @@
 
   .navbar:not(.navbar-informacion) {
     padding: 14px 16px;
-  }}
+  }
+}
 
 @media (max-width: 700px) {
   .header-informacion {
@@ -641,4 +642,21 @@
 
   .page-content--navbar-informacion {
     padding-top: 112px;
-  }}
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-informacion,
+  .header-informacion,
+  .navbar-informacion__toggle,
+  .navbar-informacion__ajustes-capa,
+  .navbar-informacion__ajustes-panel,
+  .navbar-informacion__idioma-capa,
+  .navbar-informacion__idioma-dialogo,
+  .navbar-informacion__idiomas button,
+  .navbar-informacion__marca::after,
+  .navbar-informacion__icono,
+  .navbar-informacion__menu-icono span {
+    transition: none;
+  }
+}

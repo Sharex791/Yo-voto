@@ -1,7 +1,7 @@
 // ==== Estilos y dependencias de las funciones de Dinámica ====
 import './style.css';
-import './Componentes/navbar.css';
-import './Componentes/footer.css';
+import './Navbar/navbar.css';
+import './Footer/footer.css';
 import './Página_Inicio/section.css';
 import './Página_Quienes_somos/section.css';
 import './Página_Programas/section.css';
@@ -19,7 +19,7 @@ import {
 // registra un id único aquí con carpeta y archivos en `secciones`; añade ese id
 // a `modificadoresContenido` si necesita una clase CSS propia y usa data-page
 // con el mismo id en sus enlaces o botones. `secciones` admite varios HTML.
-// `usaComponentesCompartidos` carga Navbar.html y Footer.html desde Componentes.
+// `usaComponentesCompartidos` carga Navbar.html y Footer.html desde sus carpetas.
 const paginas = {
   inicio: {
     carpeta: 'Página_Inicio',
@@ -124,7 +124,7 @@ function obtenerClasesContenido(idPagina, pagina) {
 }
 
 // ==== Carga de fragmentos HTML y referencias a la aplicación ====
-// Vite importa los HTML como texto; cargarFragmento* comprueba las rutas al usarlos.
+// Vite importa los HTML como texto; los cargadores comprueban las rutas al usarlos.
 const fragmentosHtml = import.meta.glob('./**/*.html', {
   eager: true,
   query: '?raw',
@@ -222,12 +222,12 @@ function cargarFragmento(carpeta, archivo) {
   return html;
 }
 
-function cargarFragmentoRaiz(archivo) {
-  const ruta = `./Componentes/${archivo}`;
+function cargarComponenteCompartido(carpeta, archivo) {
+  const ruta = `./${carpeta}/${archivo}`;
   const html = fragmentosHtml[ruta];
 
   if (typeof html !== 'string') {
-    throw new Error(`No se encontró el fragmento compartido ${ruta}.`);
+    throw new Error(`No se encontró el componente compartido ${ruta}.`);
   }
 
   return html;
@@ -241,7 +241,7 @@ function mostrarPagina(idPagina) {
   }
 
   const navbar = pagina.usaComponentesCompartidos
-    ? cargarFragmentoRaiz('Navbar.html')
+    ? cargarComponenteCompartido('Navbar', 'Navbar.html')
     : cargarFragmento(pagina.carpeta, pagina.navbar);
   const secciones = pagina.secciones
     .map((archivo) => cargarFragmento(pagina.carpeta, archivo))
@@ -249,7 +249,7 @@ function mostrarPagina(idPagina) {
   const footer = pagina.mostrarFooter === false
     ? ''
     : pagina.usaComponentesCompartidos
-      ? cargarFragmentoRaiz('Footer.html')
+    ? cargarComponenteCompartido('Footer', 'Footer.html')
       : cargarFragmento(pagina.carpeta, pagina.footer);
   desbloquearScrollFondo();
   app.classList.toggle('app--dinamica', idPagina === 'dinamica');
@@ -300,7 +300,7 @@ function actualizarContenidoCompartido(idPagina) {
     footerActual?.remove();
   } else if (!footerActual) {
     const footer = document.createElement('footer');
-    footer.innerHTML = cargarFragmentoRaiz('Footer.html');
+    footer.innerHTML = cargarComponenteCompartido('Footer', 'Footer.html');
     contenido.after(footer);
   }
   contenido.className = obtenerClasesContenido(idPagina, pagina);

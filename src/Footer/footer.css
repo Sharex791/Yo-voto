@@ -169,29 +169,11 @@
 
   .footer-informacion__legales {
     margin-top: 24px;
-  }}
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
-
-  .footer-informacion__legales-lista,
-  .programas__tarjeta,
-  .programas__slot,
-  .dinamica__cubo,
-  .dinamica__finalizar,
-  .dinamica__nodo,
-  .programas__modal,
-  .programas__partido,
-  .page-content,
-  .navbar-informacion,
-  .header-informacion,
-  .navbar-informacion__toggle,
-  .navbar-informacion__ajustes-capa,
-  .navbar-informacion__ajustes-panel,
-  .navbar-informacion__idioma-capa,
-  .navbar-informacion__idioma-dialogo,
-  .navbar-informacion__idiomas button,
-  .navbar-informacion__marca::after,
-  .navbar-informacion__icono,
-  .navbar-informacion__menu-icono span {
+  .footer-informacion__legales-lista {
     transition: none;
-  }}
+  }
+}

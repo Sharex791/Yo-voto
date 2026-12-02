@@ -64,8 +64,10 @@
 .quienes__manifiesto:focus-visible {
   outline: 3px solid #e34b43;
   outline-offset: 3px;
-}@media (min-width: 700px) {
+}
 
+@media (min-width: 700px) {
   .quienes__marca-nombre {
     font-size: 68px;
-  }}
+  }
+}
