@@ -15,6 +15,11 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+@font-face {
+ font-family: 'Outfit';
+ src: url(/Yo-voto/public/fonts/Outfit/static/Outfit-Regular.ttf) format('ttf');
+}
+
 body {
   position: relative;
   isolation: isolate;
